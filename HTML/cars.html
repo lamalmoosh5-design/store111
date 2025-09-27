@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيارات - متجر سيارات لاندكروزر</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <header>
+        <h1>Land Cruiser cars_Store</h1>
+        <nav>
+            <a href="home.html">الرئيسية</a>
+            <a href="#">السيارات</a>
+            <a href="about.html">من نحن</a>
+            <a href="contact.html">اتصل بنا</a>
+            <a href="offers.html">العروض</a>
+            <a href="signup.html">انشاء حساب</a>
+             <a href="login.html">تسجيل دخول</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cars-list">
+            <h2>سيارات الفخامة</h2>
+
+            <div class="row top-row">
+                <div class="car">
+                    <img src="../image/VXR.jpg" alt="Land Cruiser VXR">
+                    <h3>Land Cruiser VXR</h3>
+                     <p> تتميز بتصميم خارجي مهيب يجمع بين القوه والفخامة مع شبكه اماميه كبيرة ومصابيح LED</p>
+                </div>
+                <div class="car">
+                    <img src="../image/PRADO.jpg" alt="Land Cruiser Prado">
+                    <h3>Land Cruiser Prado </h3>
+                    <p> تتميز بتصميم خارجي صندوقي يبرز قوتها وجاهزيتها للمغامرات وتجمع بين الاداء العالي والراحه والتصميم الانيق</p>
+                </div>
+                <div class="car">
+                    <img src="../image/SHAS.jpg" alt="Land Cruiser shas">
+                    <h3>Land Cruiser shas</h3>
+                   <p> تتميز بهيكل قوي ومتين مع تصميم يركز على الوظائف العملية لها دفع رباعي وهي قوية ووعرة </p>
+                </div>
+            </div>
+
+            <div class="row bottom-row">
+                <div class="car">
+                    <img src="../image/HUBUH.jpg" alt="Land Cruiser hubah">
+                    <h3>Land Cruiser hubah</h3>
+                       <p> تتميز بتصميم خارجي مهيب يعكس قوتها ومتانتها على التعامل مع مختلف انواع التضاريس ولها دفع رباعي</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة تكبير الصور -->
+    <div class="popup" id="popup">
+        <span id="closeBtn">&times;</span>
+        <img id="popupImg" src="" alt="">
+    </div>
+            <footer>
+               متجر_سيارات لاندكروزر@2026
+        </footer>
+    <script>
+        // عناصر popup
+        const popup = document.getElementById("popup");
+        const popupImg = document.getElementById("popupImg");
+        const closeBtn = document.getElementById("closeBtn");
+
+        // عند الضغط على صورة سيارة
+        document.querySelectorAll(".car img").forEach(img => {
+            img.addEventListener("click", () => {
+                popup.style.display = "flex";
+                popupImg.src = img.src;
+                popupImg.alt = img.alt;
+            });
+        });
+
+        // إغلاق عند الضغط على ×
+        closeBtn.addEventListener("click", () => {
+            popup.style.display = "none";
+        });
+
+        // إغلاق عند الضغط خارج الصورة
+        popup.addEventListener("click", (e) => {
+            if (e.target === popup) {
+                popup.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

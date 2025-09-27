@@ -1,0 +1,54 @@
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - متجر سيارات لاندكروزر</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>تسجيل الدخول</h2>
+            <header>
+        <h1>Land Cruiser cars_Store</h1>
+        <nav>
+            <a href="home.html">الرئيسية</a>
+            <a href="cars.html">السيارات</a>
+            <a href="about.html">من نحن</a>
+            <a href="contact.html">اتصل بنا</a>
+            <a href="offers.html">العروض</a>
+            <a href="signup.html">انشاء حساب</a>
+            <a href="#">تسجيل دخول</a>
+    
+        </nav>
+    </header>
+        <form class="login-form" action="home.html" method="get" id="loginForm">
+            <div class="form-group">
+                <input type="text" id="username" name="username" required>
+                <label for="username">اسم المستخدم</label>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" name="password" required>
+                <label for="password">كلمة المرور</label>
+            </div>
+
+            <button type="submit" class="login-btn">دخول</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            if (username === "" || password === "") {
+                event.preventDefault(); // يوقف الإرسال
+                alert("الرجاء إدخال اسم المستخدم وكلمة المرور");
+            }
+        });
+    </script>
+        <footer>
+               متجر_سيارات لاندكروزر@2026
+        </footer>
+</body>
+</html>
